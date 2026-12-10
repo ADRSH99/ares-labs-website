@@ -1,0 +1,16 @@
+{
+  "name": "ares-labs-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "PocketBase schema, migration, seed scripts, and API client for ARES Labs NITK",
+  "scripts": {
+    "setup:schema": "node scripts/setup-schema.mjs",
+    "seed": "node scripts/seed.mjs",
+    "bootstrap": "node scripts/setup-schema.mjs && node scripts/seed.mjs"
+  },
+  "dependencies": {
+    "pocketbase": "^0.25.0"
+  }
+}
+

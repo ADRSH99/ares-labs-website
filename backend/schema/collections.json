@@ -1,0 +1,208 @@
+[
+  {
+    "name": "site_settings",
+    "type": "base",
+    "listRule": "",
+    "viewRule": "",
+    "createRule": null,
+    "updateRule": null,
+    "deleteRule": null,
+    "fields": [
+      { "name": "org_name", "type": "text", "required": true },
+      { "name": "short_name", "type": "text" },
+      { "name": "tagline", "type": "text" },
+      { "name": "logo", "type": "file", "maxSelect": 1, "maxSize": 10485760, "mimeTypes": ["image/png", "image/jpeg", "image/svg+xml", "image/webp"] },
+      { "name": "hero_video", "type": "file", "maxSelect": 1, "maxSize": 104857600, "mimeTypes": ["video/mp4", "video/webm"] },
+      { "name": "contact_email", "type": "email" },
+      { "name": "instagram_url", "type": "url" },
+      { "name": "linkedin_url", "type": "url" },
+      { "name": "github_url", "type": "url" },
+      { "name": "youtube_url", "type": "url" },
+      { "name": "competition_name", "type": "text" },
+      { "name": "competition_url", "type": "url" },
+      { "name": "endowment_account_name", "type": "text" },
+      { "name": "endowment_account_number", "type": "text" },
+      { "name": "endowment_branch", "type": "text" },
+      { "name": "endowment_ifsc", "type": "text" },
+      { "name": "endowment_tax_note", "type": "text" },
+      { "name": "donate_url", "type": "url" },
+      { "name": "recruitment_active", "type": "bool" },
+      { "name": "recruitment_batch_title", "type": "text" },
+      { "name": "recruitment_subtitle", "type": "text" },
+      { "name": "recruitment_deadline_text", "type": "text" },
+      { "name": "recruitment_links", "type": "json" }
+    ]
+  },
+  {
+    "name": "pages",
+    "type": "base",
+    "listRule": "is_published = true",
+    "viewRule": "is_published = true",
+    "createRule": null,
+    "updateRule": null,
+    "deleteRule": null,
+    "fields": [
+      { "name": "slug", "type": "text", "required": true },
+      { "name": "page_group", "type": "select", "values": ["home", "about", "vision", "aim", "sponsor", "brochure", "endeavours", "recruitment", "other"], "maxSelect": 1 },
+      { "name": "eyebrow", "type": "text" },
+      { "name": "title", "type": "text", "required": true },
+      { "name": "subtitle", "type": "text" },
+      { "name": "body", "type": "editor" },
+      { "name": "cta_label", "type": "text" },
+      { "name": "cta_url", "type": "text" },
+      { "name": "media", "type": "file", "maxSelect": 1, "maxSize": 15728640, "mimeTypes": ["image/png", "image/jpeg", "image/svg+xml", "image/webp"] },
+      { "name": "metadata", "type": "json" },
+      { "name": "display_order", "type": "number" },
+      { "name": "is_published", "type": "bool" }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX idx_pages_slug ON pages (slug)"
+    ]
+  },
+  {
+    "name": "members",
+    "type": "base",
+    "listRule": "",
+    "viewRule": "",
+    "createRule": null,
+    "updateRule": null,
+    "deleteRule": null,
+    "fields": [
+      { "name": "name", "type": "text", "required": true },
+      { "name": "role", "type": "text", "required": true },
+      { "name": "subsystem", "type": "select", "values": ["Core Team", "EC&P Team", "Mechanical Team", "Support Team", "Faculty Advisors", "Other"], "maxSelect": 1, "required": true },
+      { "name": "batch_year", "type": "number", "required": true },
+      { "name": "status", "type": "select", "values": ["active", "alumni"], "maxSelect": 1, "required": true },
+      { "name": "photo", "type": "file", "maxSelect": 1, "maxSize": 10485760, "mimeTypes": ["image/png", "image/jpeg", "image/webp"] },
+      { "name": "linkedin", "type": "url" },
+      { "name": "github", "type": "url" },
+      { "name": "email", "type": "email" },
+      { "name": "bio", "type": "text" },
+      { "name": "display_order", "type": "number" }
+    ],
+    "indexes": [
+      "CREATE INDEX idx_members_status_batch ON members (status, batch_year)"
+    ]
+  },
+  {
+    "name": "announcements",
+    "type": "base",
+    "listRule": "is_published = true",
+    "viewRule": "is_published = true",
+    "createRule": null,
+    "updateRule": null,
+    "deleteRule": null,
+    "fields": [
+      { "name": "title", "type": "text", "required": true },
+      { "name": "summary", "type": "text" },
+      { "name": "body", "type": "editor" },
+      { "name": "published_at", "type": "date", "required": true },
+      { "name": "expires_at", "type": "date" },
+      { "name": "is_pinned", "type": "bool" },
+      { "name": "is_published", "type": "bool" },
+      { "name": "attachment", "type": "file", "maxSelect": 1, "maxSize": 20971520 }
+    ]
+  },
+  {
+    "name": "sponsors",
+    "type": "base",
+    "listRule": "is_published = true",
+    "viewRule": "is_published = true",
+    "createRule": null,
+    "updateRule": null,
+    "deleteRule": null,
+    "fields": [
+      { "name": "name", "type": "text", "required": true },
+      { "name": "tier", "type": "select", "values": ["current", "previous"], "maxSelect": 1, "required": true },
+      { "name": "role_label", "type": "text" },
+      { "name": "badge_style", "type": "select", "values": ["gold", "silver", "bronze", "standard"], "maxSelect": 1 },
+      { "name": "season_year", "type": "number" },
+      { "name": "logo", "type": "file", "maxSelect": 1, "maxSize": 10485760, "mimeTypes": ["image/png", "image/jpeg", "image/svg+xml", "image/webp"] },
+      { "name": "website_url", "type": "url" },
+      { "name": "description", "type": "text" },
+      { "name": "display_order", "type": "number" },
+      { "name": "is_published", "type": "bool" }
+    ]
+  },
+  {
+    "name": "endeavours",
+    "type": "base",
+    "listRule": "is_published = true",
+    "viewRule": "is_published = true",
+    "createRule": null,
+    "updateRule": null,
+    "deleteRule": null,
+    "fields": [
+      { "name": "season_year", "type": "number", "required": true },
+      { "name": "title", "type": "text", "required": true },
+      { "name": "theme", "type": "text" },
+      { "name": "host_location", "type": "text" },
+      { "name": "summary", "type": "text" },
+      { "name": "details", "type": "editor" },
+      { "name": "achievements", "type": "json" },
+      { "name": "bots_built", "type": "json" },
+      { "name": "cover_image", "type": "file", "maxSelect": 1, "maxSize": 15728640, "mimeTypes": ["image/png", "image/jpeg", "image/webp"] },
+      { "name": "gallery_images", "type": "file", "maxSelect": 20, "maxSize": 15728640, "mimeTypes": ["image/png", "image/jpeg", "image/webp"] },
+      { "name": "season_report_pdf", "type": "file", "maxSelect": 1, "maxSize": 52428800, "mimeTypes": ["application/pdf"] },
+      { "name": "video_url", "type": "url" },
+      { "name": "display_order", "type": "number" },
+      { "name": "is_published", "type": "bool" }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX idx_endeavours_season ON endeavours (season_year)"
+    ]
+  },
+  {
+    "name": "documents",
+    "type": "base",
+    "listRule": "is_published = true",
+    "viewRule": "is_published = true",
+    "createRule": null,
+    "updateRule": null,
+    "deleteRule": null,
+    "fields": [
+      { "name": "title", "type": "text", "required": true },
+      { "name": "doc_type", "type": "select", "values": ["brochure", "season_report", "endowment_form", "other"], "maxSelect": 1, "required": true },
+      { "name": "season_year", "type": "number" },
+      { "name": "description", "type": "text" },
+      { "name": "file", "type": "file", "maxSelect": 1, "maxSize": 52428800, "mimeTypes": ["application/pdf"] },
+      { "name": "is_current", "type": "bool" },
+      { "name": "is_published", "type": "bool" }
+    ]
+  },
+  {
+    "name": "gallery_items",
+    "type": "base",
+    "listRule": "is_published = true",
+    "viewRule": "is_published = true",
+    "createRule": null,
+    "updateRule": null,
+    "deleteRule": null,
+    "fields": [
+      { "name": "title", "type": "text" },
+      { "name": "caption", "type": "text" },
+      { "name": "category", "type": "select", "values": ["workshop", "competition", "bots", "team", "other"], "maxSelect": 1 },
+      { "name": "season_year", "type": "number" },
+      { "name": "image", "type": "file", "maxSelect": 1, "maxSize": 15728640, "mimeTypes": ["image/png", "image/jpeg", "image/webp"] },
+      { "name": "display_order", "type": "number" },
+      { "name": "is_published", "type": "bool" }
+    ]
+  },
+  {
+    "name": "contact_submissions",
+    "type": "base",
+    "listRule": null,
+    "viewRule": null,
+    "createRule": "",
+    "updateRule": null,
+    "deleteRule": null,
+    "fields": [
+      { "name": "name", "type": "text", "required": true },
+      { "name": "email", "type": "email", "required": true },
+      { "name": "message", "type": "text", "required": true },
+      { "name": "is_read", "type": "bool" },
+      { "name": "admin_notes", "type": "text" }
+    ]
+  }
+]
+
